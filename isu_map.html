@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISU Location Map</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            height: 100vh;
+            width: 100vw;
+        }
+        #title-card {
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            z-index: 1000;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        #title-card h2 {
+            margin: 0 0 5px 0;
+        }
+        #title-card p {
+            margin: 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div id="title-card">
+        <h2>International Space University (ISU)</h2>
+        <p>Central Campus, Illkirch-Graffenstaden, France</p>
+    </div>
+
+    <!-- The Map Container -->
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+    <script>
+        // Coordinates for the International Space University (ISU) in Illkirch-Graffenstaden (Strasbourg), France
+        const isuLocation = [48.5255, 7.7345];
+
+        // Initialize map
+        const map = L.map('map').setView(isuLocation, 16);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Add a marker and popup for ISU
+        const marker = L.marker(isuLocation).addTo(map);
+        marker.bindPopup("<b>International Space University (ISU)</b><br>1 Rue Jean-Dominique Cassini<br>67400 Illkirch-Graffenstaden<br>France").openPopup();
+    </script>
+</body>
+</html>
